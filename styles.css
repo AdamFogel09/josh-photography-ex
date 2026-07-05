@@ -1,0 +1,656 @@
+/* =========================================================
+   Josh Ezra Photography — stylesheet
+   Sections below follow the same order as index.html:
+   Tokens → Base → Hero → Philosophy → Reveal → Gallery →
+   Review → Contact → Floating button → Responsive
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --ink: #1b1815;
+  --paper: #EAE3D3;
+  --paper-deep: #DED4BC;
+  --gold: #A6824F;
+  --gold-soft: #C7A876;
+  --line: rgba(27, 24, 21, 0.12);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ---------- Base / reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* keeps section tops clear of the fixed navbar when jumping via nav links */
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Small horizontal gold divider mark, reused above the philosophy copy
+   and above each gallery grid */
+.divider {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 28px;
+}
+
+.divider--full {
+  width: 100%;
+  background: var(--line);
+  margin: 20px 0 40px;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  /* Solid white so the logo's own near-white background blends into the bar
+     instead of showing as a floating box */
+  background: #ffffff;
+  box-shadow: 0 1px 0 var(--line);
+  /* Hidden while the hero (opening shot) is on screen; script.js adds
+     "is-visible" via IntersectionObserver once the hero scrolls out of view */
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+
+.navbar.is-visible {
+  transform: translateY(0);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.navbar__links a {
+  color: var(--ink);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar__links a:hover,
+.navbar__links a:focus-visible {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo img {
+  height: 56px;
+  width: auto;
+}
+
+/* =========================================================
+   1. HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--ink);
+}
+
+.hero__media,
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark gradient overlay: stronger at top and bottom, lighter through the middle,
+   so the headline stays legible without flattening the whole photo */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(27, 24, 21, 0.55) 0%,
+    rgba(27, 24, 21, 0.15) 35%,
+    rgba(27, 24, 21, 0.1) 55%,
+    rgba(27, 24, 21, 0.75) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--paper);
+  padding: 0 24px 14vh;
+}
+
+.hero__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  line-height: 1.3;
+}
+
+/* =========================================================
+   2. PHILOSOPHY
+   ========================================================= */
+.philosophy {
+  padding: clamp(96px, 16vh, 180px) 24px;
+}
+
+.philosophy__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.philosophy__line {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.6;
+}
+
+.philosophy__line--primary {
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.philosophy__line--muted {
+  color: rgba(27, 24, 21, 0.55);
+}
+
+/* =========================================================
+   3. COLOR-REVEAL TRANSITION
+   ========================================================= */
+.reveal {
+  position: relative;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.reveal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 1.6s ease;
+}
+
+/* Added by IntersectionObserver in script.js once the section is ~50% visible */
+.reveal.is-revealed .reveal__img {
+  filter: grayscale(0);
+}
+
+.reveal__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 24, 21, 0.35), transparent 40%);
+}
+
+.reveal__caption {
+  position: absolute;
+  /* Cleared to sit above the fixed FAB, which shares this bottom-right corner */
+  bottom: 96px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--paper);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  z-index: 1;
+}
+
+/* =========================================================
+   4. GALLERY
+   ========================================================= */
+.gallery {
+  padding: clamp(80px, 12vh, 140px) 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.album {
+  margin-bottom: clamp(64px, 10vh, 120px);
+}
+
+.album:last-child {
+  margin-bottom: 0;
+}
+
+.album__head {
+  text-align: center;
+}
+
+.album__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+  /* "01 / 03" is a pure digit+slash run with no strong direction of its own,
+     so the Unicode bidi algorithm mirrors it to "03 / 01" inside an RTL
+     paragraph. Force LTR so it reads in the intended order. */
+  direction: ltr;
+}
+
+.album__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.album__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.album__thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.album__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.album__thumb:hover img,
+.album__thumb:focus-visible img {
+  transform: scale(1.045);
+}
+
+/* Understated text link: gold underline + arrow that gains spacing on hover.
+   Deliberately not a filled button. */
+.album__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+}
+
+.album__arrow {
+  display: inline-block;
+  transition: margin 0.3s ease;
+}
+
+.album__link:hover .album__arrow,
+.album__link:focus-visible .album__arrow {
+  margin-left: 6px; /* RTL: arrow points left (←), so hover spacing grows on the left side */
+}
+
+/* =========================================================
+   5. REVIEW
+   ========================================================= */
+.review {
+  background: var(--paper-deep);
+  padding: clamp(90px, 14vh, 160px) 24px;
+}
+
+.review__inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.review__mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.review__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.review__author {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(27, 24, 21, 0.6);
+}
+
+/* =========================================================
+   6. CONTACT
+   ========================================================= */
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(90px, 14vh, 160px) 24px;
+}
+
+.contact__inner {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 16px;
+}
+
+.contact__subtext {
+  color: rgba(234, 227, 211, 0.65);
+  margin-bottom: 56px;
+}
+
+.contact__form {
+  text-align: right;
+}
+
+/* Underline-style fields: no boxes, transparent background */
+.field {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(234, 227, 211, 0.3);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 8px 2px;
+  resize: none;
+}
+
+.field textarea {
+  min-height: 90px;
+}
+
+.field label {
+  position: absolute;
+  top: 8px;
+  right: 2px;
+  color: rgba(234, 227, 211, 0.5);
+  pointer-events: none;
+  transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--gold-soft);
+  outline: none;
+}
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field input:valid ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label {
+  transform: translateY(-20px);
+  font-size: 0.75rem;
+  color: var(--gold-soft);
+}
+
+/* Labels float up whenever the field has a value (covers autofill / non-empty on load) */
+.field input:not(:placeholder-shown) ~ label {
+  transform: translateY(-20px);
+  font-size: 0.75rem;
+}
+
+.btn-submit {
+  display: inline-block;
+  background: var(--gold-soft);
+  color: var(--ink);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 42px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--gold);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.form-status {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--gold-soft);
+  min-height: 1.2em;
+}
+
+.contact__links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.contact__links a {
+  font-size: 0.85rem;
+  color: rgba(234, 227, 211, 0.75);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact__links a:hover,
+.contact__links a:focus-visible {
+  color: var(--paper);
+  border-bottom-color: var(--gold-soft);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  /* Same gold-soft fill as the contact form's submit button */
+  background: var(--gold-soft);
+  color: var(--ink);
+  text-align: center;
+  padding: 20px 24px;
+}
+
+.site-footer__copyright {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: rgba(27, 24, 21, 0.6);
+}
+
+/* =========================================================
+   7. FLOATING CONTACT BUTTON
+   ========================================================= */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px; /* fixed screen position — intentionally not flipped for RTL */
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(27, 24, 21, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.fab__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+}
+
+.fab:hover,
+.fab:focus-visible {
+  transform: translateY(-3px);
+  background: #100e0c;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 720px) {
+  .album__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact__links {
+    gap: 18px;
+  }
+
+  .navbar {
+    height: 60px;
+    padding: 0 18px;
+  }
+
+  .navbar__links {
+    gap: 16px;
+  }
+
+  .navbar__links a {
+    font-size: 0.75rem;
+  }
+
+  .navbar__logo img {
+    height: 42px;
+  }
+
+  html {
+    scroll-padding-top: 72px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero__content {
+    padding-bottom: 12vh;
+  }
+
+  .fab {
+    padding: 12px 18px;
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================================
+   Reduced motion: kill the scroll hint animation and make the
+   color reveal instantaneous instead of a 1.6s transition
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal__img {
+    transition: none;
+  }
+
+  .navbar {
+    transition: none;
+  }
+
+  .album__thumb img {
+    transition: none;
+  }
+}

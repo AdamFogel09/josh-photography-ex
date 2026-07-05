@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Ezra Photography | צלם חתונות</title>
+<meta name="description" content="Josh Ezra Photography — צלם חתונות, ישראל. תיעוד רגשי ואינטימי של יום החתונה שלכם.">
+
+<!-- Google Fonts: Fraunces (display) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<!-- ======================= NAVBAR ======================= -->
+<!-- Fixed overlay bar. Links come first in markup so they land on the
+     right in RTL flow; the logo is last so it lands on the left —
+     a fixed screen position regardless of RTL, per the brief. -->
+<nav class="navbar">
+  <ul class="navbar__links">
+    <li><a href="#hero">בית</a></li>
+    <li><a href="#gallery">גלריה</a></li>
+    <li><a href="#contact">צרו קשר</a></li>
+  </ul>
+  <a href="#hero" class="navbar__logo">
+    <img src="logo.png" alt="Josh Ezra Photography">
+  </a>
+</nav>
+
+<!-- ======================= 1. HERO ======================= -->
+<header class="hero" id="hero">
+  <picture class="hero__media">
+    <!-- Mobile gets a separately-cropped portrait image, not a CSS crop of the desktop shot -->
+    <source media="(max-width: 720px)" srcset="backgroundJosh-mobile.png">
+    <img src="backgroundJosh.png" alt="טבעת נישואין מונחת על אצבע הכלה" class="hero__img">
+  </picture>
+
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">צלם חתונות ואירועים</p>
+    <h1 class="hero__title">צלם חתונות | Josh Ezra Photography</h1>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= 2. PHILOSOPHY ======================= -->
+  <section class="philosophy">
+    <div class="philosophy__inner">
+      <span class="divider" aria-hidden="true"></span>
+      <p class="philosophy__line philosophy__line--primary">
+        החתונה שלכם לא תחזור. הרגעים שבה &mdash; כן יחזרו, כל פעם שתסתכלו בתמונות.
+      </p>
+      <p class="philosophy__line philosophy__line--muted">
+        בשביל זה אנחנו כאן.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= 3. COLOR-REVEAL TRANSITION ======================= -->
+  <!-- Loads in grayscale; JS adds "is-revealed" once ~50% of this section is in view,
+       transitioning it to full color over 1.6s — the "story begins in color" moment. -->
+  <section class="reveal" id="reveal">
+    <img src="weddingRain.png" alt="בני הזוג מתחבקים מתחת למטריה בגשם" class="reveal__img">
+    <div class="reveal__overlay" aria-hidden="true"></div>
+    <p class="reveal__caption">רגע אחד. גשם. חיוך.</p>
+  </section>
+
+  <!-- ======================= 4. GALLERY ======================= -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading" class="visually-hidden">אלבומי חתונות</h2>
+
+    <!-- Album 01 -->
+    <article class="album">
+      <div class="album__head">
+        <p class="album__eyebrow">01 / 03</p>
+        <h3 class="album__title">אלה ועובדיה</h3>
+      </div>
+      <span class="divider divider--full" aria-hidden="true"></span>
+      <div class="album__grid">
+        <a class="album__thumb" href="https://photos.app.goo.gl/2PGknacRFbT7cvBL6" target="_blank" rel="noopener">
+          <img src="ella&amp;ovadia1.jpg" alt="אלה ועובדיה &mdash; תמונה 1">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/2PGknacRFbT7cvBL6" target="_blank" rel="noopener">
+          <img src="ella&amp;ovadia2.jpg" alt="אלה ועובדיה &mdash; תמונה 2">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/2PGknacRFbT7cvBL6" target="_blank" rel="noopener">
+          <img src="ella&amp;ovadia3.jpg" alt="אלה ועובדיה &mdash; תמונה 3">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/2PGknacRFbT7cvBL6" target="_blank" rel="noopener">
+          <img src="ella&amp;ovadia4.jpg" alt="אלה ועובדיה &mdash; תמונה 4">
+        </a>
+      </div>
+      <a class="album__link" href="https://photos.app.goo.gl/2PGknacRFbT7cvBL6" target="_blank" rel="noopener">
+        <span>לאלבום המלא</span> <span class="album__arrow" aria-hidden="true">&larr;</span>
+      </a>
+    </article>
+
+    <!-- Album 02 -->
+    <article class="album">
+      <div class="album__head">
+        <p class="album__eyebrow">02 / 03</p>
+        <h3 class="album__title">נחמיה ואיילת</h3>
+      </div>
+      <span class="divider divider--full" aria-hidden="true"></span>
+      <div class="album__grid">
+        <a class="album__thumb" href="https://photos.app.goo.gl/mmPPG7P1yzgFKKuy9" target="_blank" rel="noopener">
+          <img src="ayelet1.jpg" alt="נחמיה ואיילת &mdash; תמונה 1">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/mmPPG7P1yzgFKKuy9" target="_blank" rel="noopener">
+          <img src="ayelet2.jpg" alt="נחמיה ואיילת &mdash; תמונה 2">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/mmPPG7P1yzgFKKuy9" target="_blank" rel="noopener">
+          <img src="ayelet3.jpg" alt="נחמיה ואיילת &mdash; תמונה 3">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/mmPPG7P1yzgFKKuy9" target="_blank" rel="noopener">
+          <img src="ayelet4.jpg" alt="נחמיה ואיילת &mdash; תמונה 4">
+        </a>
+      </div>
+      <a class="album__link" href="https://photos.app.goo.gl/mmPPG7P1yzgFKKuy9" target="_blank" rel="noopener">
+        <span>לאלבום המלא</span> <span class="album__arrow" aria-hidden="true">&larr;</span>
+      </a>
+    </article>
+
+    <!-- Album 03 -->
+    <article class="album">
+      <div class="album__head">
+        <p class="album__eyebrow">03 / 03</p>
+        <h3 class="album__title">לקט תמונות &mdash; צלם שני</h3>
+      </div>
+      <span class="divider divider--full" aria-hidden="true"></span>
+      <div class="album__grid">
+        <a class="album__thumb" href="https://photos.app.goo.gl/xPFfd6nYrw7oBzCp8" target="_blank" rel="noopener">
+          <img src="leket1.jpg" alt="לקט תמונות צלם שני &mdash; תמונה 1">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/xPFfd6nYrw7oBzCp8" target="_blank" rel="noopener">
+          <img src="leket3.jpg" alt="לקט תמונות צלם שני &mdash; תמונה 2">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/xPFfd6nYrw7oBzCp8" target="_blank" rel="noopener">
+          <img src="leket2.jpg" alt="לקט תמונות צלם שני &mdash; תמונה 3">
+        </a>
+        <a class="album__thumb" href="https://photos.app.goo.gl/xPFfd6nYrw7oBzCp8" target="_blank" rel="noopener">
+          <img src="leket4.jpg" alt="לקט תמונות צלם שני &mdash; תמונה 4">
+        </a>
+      </div>
+      <a class="album__link" href="https://photos.app.goo.gl/xPFfd6nYrw7oBzCp8" target="_blank" rel="noopener">
+        <span>לאלבום המלא</span> <span class="album__arrow" aria-hidden="true">&larr;</span>
+      </a>
+    </article>
+  </section>
+
+  <!-- ======================= 5. REVIEW ======================= -->
+  <!-- PLACEHOLDER QUOTE — replace with a real client testimonial before launch. -->
+  <section class="review">
+    <div class="review__inner">
+      <span class="review__mark" aria-hidden="true">&rdquo;</span>
+      <blockquote class="review__quote">
+        הם תפסו רגעים שלא ידענו שנרצה לזכור. כשחוזרים לתמונות, מרגישים שחוזרים לשם מחדש.
+      </blockquote>
+      <p class="review__author">אלה ועובדיה</p>
+    </div>
+  </section>
+
+  <!-- ======================= 6. CONTACT ======================= -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <h2 class="contact__title">בואו נדבר על היום שלכם</h2>
+      <p class="contact__subtext">ספרו לנו קצת על התאריך והחזון שלכם, ונחזור אליכם בהקדם</p>
+
+      <form class="contact__form" id="contact-form" novalidate>
+        <div class="field">
+          <input type="text" id="name" name="name" required autocomplete="name">
+          <label for="name">שם מלא</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+          <label for="phone">טלפון</label>
+        </div>
+        <div class="field">
+          <input type="text" id="event-date" name="event-date" placeholder=" " autocomplete="off">
+          <label for="event-date">תאריך האירוע</label>
+        </div>
+        <div class="field field--textarea">
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <label for="message">ספרו לנו קצת על החתונה שלכם</label>
+        </div>
+
+        <button type="submit" class="btn-submit">שליחה</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Placeholder contact details — swap for the real ones before launch -->
+      <ul class="contact__links">
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">אינסטגרם</a></li>
+        <li><a href="tel:+972000000000">050-000-0000</a></li>
+        <li><a href="mailto:info@joshezra.com">info@joshezra.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <p class="site-footer__copyright">&copy; <span id="footer-year"></span> Josh Ezra Photography. כל הזכויות שמורות.</p>
+</footer>
+
+<!-- ======================= 7. FLOATING CONTACT BUTTON ======================= -->
+<a href="#contact" class="fab">
+  <span class="fab__dot" aria-hidden="true"></span>
+  <span>צרו קשר</span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>
